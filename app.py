@@ -548,7 +548,7 @@ def export_csv():
         writer.writerow([r["logged_at"], r["activity"], r["measurement"], r["unit"],
                          num(r["value"]), r["note"]])
     return Response(out.getvalue(), mimetype="text/csv", headers={
-        "Content-Disposition": "attachment; filename=workouts.csv"})
+        "Content-Disposition": "attachment; filename=bruteforce.csv"})
 
 
 # --------------------------------------------------------------------------
