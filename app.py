@@ -25,7 +25,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.environ.get("BRUTEFORCE_DATA_DIR", os.path.join(BASE_DIR, "data"))
-DB_PATH = os.path.join(DATA_DIR, "workouts.db")
+DB_PATH = os.path.join(DATA_DIR, "bruteforce.db")
 PAGE_SIZE = 40
 
 # Timestamps are stored as local wall-clock time. Set APP_TZ (e.g.

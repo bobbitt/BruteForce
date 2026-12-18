@@ -16,7 +16,7 @@ A small single-user Flask + SQLite app for logging workouts from your phone.
     templates/          HTML pages (Jinja)
     static/style.css    styling (light and dark mode)
     static/app.js       tiny helpers (select-on-focus, confirm dialogs, double-tap guard)
-    data/               created on first run: workouts.db and secret_key (back this up)
+    data/               created on first run: bruteforce.db and secret_key (back this up)
 
 ## Try it locally
 
@@ -84,7 +84,7 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
 - Passwords are stored hashed; sessions last 60 days; five failed logins from one address
   locks login for 15 minutes (counter resets if the service restarts).
 - Every form carries a CSRF token and cookies are HttpOnly, SameSite=Lax and HTTPS-only.
-- Keep `data/` out of any web-served directory and back it up (`workouts.db` is the whole record).
+- Keep `data/` out of any web-served directory and back it up (`bruteforce.db` is the whole record).
 
 ## Where to go next (good Flask exercises)
 
