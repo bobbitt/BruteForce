@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2149e6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BruteForce">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}BruteForce{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <p class="flash {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% if session.authed %}
+{% set ep = request.endpoint or '' %}
+<nav class="tabs" aria-label="Main">
+  <a href="{{ url_for('home') }}" {% if ep in ('home', 'log') %}aria-current="page"{% endif %}>Log</a>
+  <a href="{{ url_for('history') }}" {% if ep in ('history', 'entry_edit') %}aria-current="page"{% endif %}>History</a>
+  <a href="{{ url_for('activities') }}" {% if ep.startswith('activit') or ep.startswith('field') %}aria-current="page"{% endif %}>Activities</a>
+</nav>
+{% endif %}
+</body>
+</html>

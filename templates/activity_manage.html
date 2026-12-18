@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ activity.name }} · Activities{% endblock %}
+{% block content %}
+<p class="back"><a href="{{ url_for('activities') }}">All activities</a></p>
+<h1>{{ activity.name }}</h1>
+
+<form method="post" action="{{ url_for('activity_rename', activity_id=activity.id) }}" class="inline-form">
+  {{ csrf() }}
+  <label class="field grow">Name
+    <input type="text" name="name" value="{{ activity.name }}" maxlength="60" required autocomplete="off">
+  </label>
+  <button class="secondary" type="submit">Rename</button>
+</form>
+
+<h2>What you measure</h2>
+{% for f in fields %}
+<div class="field-row">
+  <form method="post" action="{{ url_for('field_update', field_id=f.id) }}" class="inline-form">
+    {{ csrf() }}
+    <label class="field grow">Name
+      <input type="text" name="name" value="{{ f.name }}" maxlength="40" required autocomplete="off">
+    </label>
+    <label class="field narrow">Unit
+      <input type="text" name="unit" value="{{ f.unit }}" maxlength="12" autocomplete="off">
+    </label>
+    <label class="check"><input type="checkbox" name="totals" value="1" {% if f.totals %}checked{% endif %}> Add up in totals</label>
+    <button class="secondary" type="submit">Save</button>
+  </form>
+  <div class="row-actions">
+    <form method="post" action="{{ url_for('field_move', field_id=f.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="up"><button class="icon" aria-label="Move {{ f.name }} up">▲</button></form>
+    <form method="post" action="{{ url_for('field_move', field_id=f.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="down"><button class="icon" aria-label="Move {{ f.name }} down">▼</button></form>
+    <form method="post" action="{{ url_for('field_delete', field_id=f.id) }}" data-confirm="Remove {{ f.name }}? Its recorded values are deleted too.">{{ csrf() }}<button class="danger small" type="submit">Remove</button></form>
+  </div>
+</div>
+{% else %}
+<p class="empty">Nothing yet. Add something like Distance (km) or Reps.</p>
+{% endfor %}
+
+<h3>Add a measurement</h3>
+<form method="post" action="{{ url_for('field_new', activity_id=activity.id) }}" class="inline-form">
+  {{ csrf() }}
+  <label class="field grow">Name
+    <input type="text" name="name" maxlength="40" required autocomplete="off" placeholder="Distance">
+  </label>
+  <label class="field narrow">Unit
+    <input type="text" name="unit" maxlength="12" autocomplete="off" placeholder="km">
+  </label>
+  <label class="check"><input type="checkbox" name="totals" value="1" checked> Add up in totals</label>
+  <button class="primary" type="submit">Add</button>
+</form>
+
+<h2>Hide or delete</h2>
+<div class="actions">
+  <form method="post" action="{{ url_for('activity_archive', activity_id=activity.id) }}">
+    {{ csrf() }}
+    <button class="secondary" type="submit">{% if activity.archived %}Show on the log screen{% else %}Hide from the log screen{% endif %}</button>
+  </form>
+  <form method="post" action="{{ url_for('activity_delete', activity_id=activity.id) }}" data-confirm="Delete {{ activity.name }} and all {{ entry_count }} logged {{ 'entry' if entry_count == 1 else 'entries' }}? This cannot be undone.">
+    {{ csrf() }}
+    <button class="danger" type="submit">Delete activity and history</button>
+  </form>
+</div>
+<p class="hint">Hiding keeps your history. Deleting removes it for good.</p>
+{% endblock %}

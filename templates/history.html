@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import entry_row %}
+{% block title %}History · BruteForce{% endblock %}
+{% block content %}
+<h1>History</h1>
+<form method="get" class="filter">
+  <label class="field">Show
+    <select name="activity" onchange="this.form.submit()">
+      <option value="">All activities</option>
+      {% for a in activities %}
+      <option value="{{ a.id }}" {% if a.id == selected %}selected{% endif %}>{{ a.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <noscript><button type="submit">Apply</button></noscript>
+</form>
+{% for day in days %}
+  <h2>{{ day.label }}</h2>
+  <div class="entries">
+    {% for e in day.entries %}{{ entry_row(e) }}{% endfor %}
+  </div>
+{% else %}
+  <p class="empty">Nothing logged yet.</p>
+{% endfor %}
+<p class="pager">
+  {% if page > 1 %}<a href="{{ url_for('history', page=page-1, activity=selected) }}">Newer</a>{% endif %}
+  {% if has_more %}<a href="{{ url_for('history', page=page+1, activity=selected) }}">Older</a>{% endif %}
+</p>
+<p class="hint"><a href="{{ url_for('export_csv') }}">Download everything as CSV</a></p>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import entry_row %}
+{% block content %}
+<h1>What did you do?</h1>
+<div class="lanes">
+{% for a in activities %}
+  <a class="lane" href="{{ url_for('log', activity_id=a.id) }}">
+    <span class="lane-name">{{ a.name }}</span>
+    <span class="lane-last">
+      {% if a.last %}{{ a.last.summary }}<small>{{ a.last.when }}</small>{% else %}<small>Not logged yet</small>{% endif %}
+    </span>
+  </a>
+{% else %}
+  <p class="empty">No activities yet. <a href="{{ url_for('activities') }}">Add your first activity</a> to start logging.</p>
+{% endfor %}
+</div>
+
+{% if today %}
+<h2>Today</h2>
+<div class="entries">
+  {% for e in today %}{{ entry_row(e) }}{% endfor %}
+</div>
+{% endif %}
+
+{% if totals.rows %}
+<h2>All time</h2>
+<p class="total-head">Active on {{ totals.days }} {{ 'day' if totals.days == 1 else 'days' }} since {{ totals.since }}</p>
+<div class="totals">
+  {% for t in totals.rows %}
+  <div class="total-row">
+    <span class="total-name">{{ t.name }}</span>
+    <span class="total-days">{{ t.days }} {{ 'day' if t.days == 1 else 'days' }}</span>
+    {% if t.sums %}<span class="total-sums">{{ t.sums }}</span>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

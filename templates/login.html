@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Sign in · BruteForce{% endblock %}
+{% block content %}
+<h1>BruteForce</h1>
+<form method="post" class="stack">
+  {{ csrf() }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <label class="field">Password
+    <input type="password" name="password" autocomplete="current-password" autofocus required>
+  </label>
+  <button class="primary" type="submit">Sign in</button>
+</form>
+{% endblock %}

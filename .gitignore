@@ -1,0 +1,6 @@
+data/
+venv/
+venv.old/
+__pycache__/
+*.pyc
+.gunicorn/

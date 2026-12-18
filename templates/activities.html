@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Activities · BruteForce{% endblock %}
+{% block content %}
+<h1>Activities</h1>
+<ul class="manage-list">
+{% for a in activities %}
+  <li class="{% if a.archived %}archived{% endif %}">
+    <a class="manage-name" href="{{ url_for('activity_manage', activity_id=a.id) }}">{{ a.name }}{% if a.archived %} <small>hidden</small>{% endif %}</a>
+    <span class="movers">
+      <form method="post" action="{{ url_for('activity_move', activity_id=a.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="up"><button class="icon" aria-label="Move {{ a.name }} up">▲</button></form>
+      <form method="post" action="{{ url_for('activity_move', activity_id=a.id) }}">{{ csrf() }}<input type="hidden" name="dir" value="down"><button class="icon" aria-label="Move {{ a.name }} down">▼</button></form>
+    </span>
+  </li>
+{% endfor %}
+</ul>
+
+<h2>Add an activity</h2>
+<form method="post" action="{{ url_for('activity_new') }}" class="inline-form">
+  {{ csrf() }}
+  <label class="field grow">Name
+    <input type="text" name="name" maxlength="60" required autocomplete="off">
+  </label>
+  <button class="primary" type="submit">Add</button>
+</form>
+
+<h2>Account</h2>
+<form method="post" action="{{ url_for('logout') }}">
+  {{ csrf() }}
+  <button class="secondary" type="submit">Sign out</button>
+</form>
+{% endblock %}

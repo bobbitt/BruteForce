@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, measure_inputs %}
+{% block title %}Edit entry · BruteForce{% endblock %}
+{% block content %}
+<p class="back"><a href="{{ url_for('history') }}">History</a></p>
+<h1>{{ entry.activity }}</h1>
+<form method="post" class="stack logform">
+  {{ csrf() }}
+  {{ measure_inputs(fields, prefill) }}
+  <label class="field">When
+    <input type="datetime-local" name="when" value="{{ entry.logged_at[:16] }}" required>
+  </label>
+  <label class="field">Note
+    <input type="text" name="note" maxlength="500" value="{{ entry.note }}" autocomplete="off">
+  </label>
+  <div class="actions">
+    <button class="primary" type="submit">Save changes</button>
+  </div>
+</form>
+<form method="post" action="{{ url_for('entry_delete', entry_id=entry.id) }}" class="danger-zone" data-confirm="Delete this entry?">
+  {{ csrf() }}
+  <button class="danger" type="submit">Delete entry</button>
+</form>
+{% endblock %}

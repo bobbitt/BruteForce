@@ -1,0 +1,22 @@
+{% macro entry_row(e, show_date=false) %}
+<a class="entry" href="{{ url_for('entry_edit', entry_id=e.id) }}">
+  <span class="entry-time">{{ e.time }}</span>
+  <span class="entry-main">
+    <span class="entry-name">{{ e.activity }}</span>
+    <span class="entry-sum">{{ e.summary }}</span>
+    {% if e.note %}<span class="entry-note">{{ e.note }}</span>{% endif %}
+  </span>
+</a>
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro measure_inputs(fields, prefill) %}
+{% for f in fields %}
+<label class="measure">
+  <span class="m-name">{{ f.name }}</span>
+  <input type="text" inputmode="decimal" autocomplete="off" name="f{{ f.id }}" value="{{ prefill.get(f.id, '') }}" aria-label="{{ f.name }}{% if f.unit %} in {{ f.unit }}{% endif %}">
+  <span class="m-unit">{{ f.unit }}</span>
+</label>
+{% endfor %}
+{% endmacro %}

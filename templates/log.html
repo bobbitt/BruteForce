@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, measure_inputs %}
+{% block title %}{{ activity.name }} · BruteForce{% endblock %}
+{% block content %}
+<p class="back"><a href="{{ url_for('home') }}">All activities</a></p>
+<h1>{{ activity.name }}</h1>
+{% if not fields %}
+  <p class="empty">This activity has nothing to measure yet. <a href="{{ url_for('activity_manage', activity_id=activity.id) }}">Add measurements</a> first.</p>
+{% else %}
+<form method="post" class="stack logform">
+  {{ csrf() }}
+  {{ measure_inputs(fields, prefill) }}
+  <details>
+    <summary>Note or a different time</summary>
+    <label class="field">When
+      <input type="datetime-local" name="when">
+      <small>Leave blank to record right now.</small>
+    </label>
+    <label class="field">Note
+      <input type="text" name="note" maxlength="500" autocomplete="off">
+    </label>
+  </details>
+  <div class="actions">
+    <button class="primary" type="submit" name="again" value="0">Save</button>
+    <button class="secondary" type="submit" name="again" value="1">Save and log another</button>
+  </div>
+</form>
+{% if last %}<p class="hint">Numbers above are from your last {{ activity.name|lower }}, {{ last.when }}.</p>{% endif %}
+{% endif %}
+{% endblock %}
