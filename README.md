@@ -30,7 +30,7 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
 
 ## Deploy on a server
 
-1. Copy the folder to the server (for example `/opt/workout-tracker`), create the venv and
+1. Copy the folder to the server (for example `/opt/bruteforce`), create the venv and
    install requirements as above, then run `flask --app app set-password` as the user that
    will run the service.
 2. Run it with gunicorn under systemd. Example `/etc/systemd/system/bruteforce.service`:
@@ -41,10 +41,10 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
 
        [Service]
        User=workouts
-       WorkingDirectory=/opt/workout-tracker
+       WorkingDirectory=/opt/bruteforce
        Environment=BRUTEFORCE_PROXY=1
        Environment=APP_TZ=America/Halifax
-       ExecStart=/opt/workout-tracker/venv/bin/gunicorn -w 2 -b 127.0.0.1:8081 app:app
+       ExecStart=/opt/bruteforce/venv/bin/gunicorn -w 2 -b 127.0.0.1:8081 app:app
        Restart=on-failure
 
        [Install]
