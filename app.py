@@ -4,7 +4,7 @@ Tap an activity, check the numbers (pre-filled from last time), tap Save.
 The date and time are recorded automatically.
 
 Run for development:
-    WORKOUT_INSECURE_COOKIES=1 flask --app app run --debug
+    BRUTEFORCE_INSECURE_COOKIES=1 flask --app app run --debug
 Set your password once:
     flask --app app set-password
 """
@@ -24,7 +24,7 @@ from flask import (Flask, Response, abort, flash, g, redirect, render_template,
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.environ.get("WORKOUT_DATA_DIR", os.path.join(BASE_DIR, "data"))
+DATA_DIR = os.environ.get("BRUTEFORCE_DATA_DIR", os.path.join(BASE_DIR, "data"))
 DB_PATH = os.path.join(DATA_DIR, "workouts.db")
 PAGE_SIZE = 40
 
@@ -51,11 +51,11 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     # Cookies are HTTPS-only unless you explicitly relax this for local testing.
-    SESSION_COOKIE_SECURE=os.environ.get("WORKOUT_INSECURE_COOKIES") != "1",
+    SESSION_COOKIE_SECURE=os.environ.get("BRUTEFORCE_INSECURE_COOKIES") != "1",
     PERMANENT_SESSION_LIFETIME=timedelta(days=60),
 )
 
-if os.environ.get("WORKOUT_PROXY") == "1":
+if os.environ.get("BRUTEFORCE_PROXY") == "1":
     # Behind nginx/Apache: trust one proxy hop for client IP and scheme.
     from werkzeug.middleware.proxy_fix import ProxyFix
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)

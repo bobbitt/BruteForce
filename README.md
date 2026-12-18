@@ -23,9 +23,9 @@ A small single-user Flask + SQLite app for logging workouts from your phone.
     python3 -m venv venv && . venv/bin/activate
     pip install -r requirements.txt
     flask --app app set-password            # choose a password (10+ characters)
-    WORKOUT_INSECURE_COOKIES=1 flask --app app run --debug
+    BRUTEFORCE_INSECURE_COOKIES=1 flask --app app run --debug
 
-Open http://127.0.0.1:5000. `WORKOUT_INSECURE_COOKIES=1` is only for local testing over
+Open http://127.0.0.1:5000. `BRUTEFORCE_INSECURE_COOKIES=1` is only for local testing over
 plain HTTP; the login cookie is HTTPS-only otherwise.
 
 ## Deploy on a server
@@ -33,16 +33,16 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
 1. Copy the folder to the server (for example `/opt/workout-tracker`), create the venv and
    install requirements as above, then run `flask --app app set-password` as the user that
    will run the service.
-2. Run it with gunicorn under systemd. Example `/etc/systemd/system/workout-tracker.service`:
+2. Run it with gunicorn under systemd. Example `/etc/systemd/system/bruteforce.service`:
 
        [Unit]
-       Description=Workout tracker
+       Description=BruteForce
        After=network.target
 
        [Service]
        User=workouts
        WorkingDirectory=/opt/workout-tracker
-       Environment=WORKOUT_PROXY=1
+       Environment=BRUTEFORCE_PROXY=1
        Environment=APP_TZ=America/Halifax
        ExecStart=/opt/workout-tracker/venv/bin/gunicorn -w 2 -b 127.0.0.1:8081 app:app
        Restart=on-failure
@@ -50,7 +50,7 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
        [Install]
        WantedBy=multi-user.target
 
-   Then `systemctl enable --now workout-tracker`.
+   Then `systemctl enable --now bruteforce`.
 3. Put it behind your web server with HTTPS (a dedicated subdomain is simplest).
    nginx:
 
@@ -75,9 +75,9 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
 | Variable | Purpose |
 |---|---|
 | `APP_TZ` | Time zone for timestamps, e.g. `America/Halifax`. Defaults to the server's clock. |
-| `WORKOUT_PROXY=1` | Trust one reverse proxy for client IP and HTTPS (needed behind nginx/Apache). |
-| `WORKOUT_DATA_DIR` | Where the database and secret key live. Defaults to `./data`. |
-| `WORKOUT_INSECURE_COOKIES=1` | Local HTTP testing only. |
+| `BRUTEFORCE_PROXY=1` | Trust one reverse proxy for client IP and HTTPS (needed behind nginx/Apache). |
+| `BRUTEFORCE_DATA_DIR` | Where the database and secret key live. Defaults to `./data`. |
+| `BRUTEFORCE_INSECURE_COOKIES=1` | Local HTTP testing only. |
 
 ## Security notes
 
