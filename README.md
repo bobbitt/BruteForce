@@ -40,7 +40,7 @@ plain HTTP; the login cookie is HTTPS-only otherwise.
        After=network.target
 
        [Service]
-       User=workouts
+       User=bruteforce
        WorkingDirectory=/opt/bruteforce
        Environment=BRUTEFORCE_PROXY=1
        Environment=APP_TZ=America/Halifax
